@@ -20,9 +20,9 @@ window.SITE = {
   // Leave empty to keep your address hidden. Anything you type here is shown to everyone on the site.
   email: "",
 
-  // Your FormSubmit code (not your email). The contact form uses it to send messages straight to your inbox.
+  // Your Web3Forms access key (not your email). The contact form uses it to send messages straight to your inbox.
   // "" = the form copies the brief instead, so people can DM it to you.
-  formKey: "f191f50391bc09adef8a25e1869c6e36",
+  formKey: "",
 
   replyNote: "Send the brief, your deadline and a budget range.",
 

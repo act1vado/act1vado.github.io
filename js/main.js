@@ -363,7 +363,7 @@
   $$('[data-mail-only]').forEach(e => { e.hidden = !S.email; });
   $$('[data-reply-field]').forEach(e => { e.hidden = !askEmail; });
   if (S.formKey) {
-    $('#hireNote').textContent = 'Goes straight to my inbox, sent through FormSubmit.';
+    $('#hireNote').textContent = 'Goes straight to my inbox, sent through Web3Forms.';
   } else if (!S.email) {
     $('#hireBtn').textContent = 'Copy the brief';
     $('#hireNote').textContent = `Then paste it to me on ${people.map(c => c.label).join(' or ')}.`;
@@ -378,12 +378,12 @@
   }
   passed.addEventListener('click', e => { if (e.target === passed || e.target.closest('#doneBtn')) hidePassed(); });
 
-  // Sends the form through FormSubmit. True only if they confirm they took it.
+  // Sends the form through Web3Forms. True only if they confirm they took it.
   async function sendBrief(data) {
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 20000);
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(S.formKey)}`, {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
@@ -419,7 +419,8 @@
       btn.disabled = true;
       btn.textContent = 'Sending...';
       sent = await sendBrief({
-        _subject: subject, _template: 'table', _honey: get('_honey'),
+        access_key: S.formKey, subject, from_name: `${NAME} portfolio`,
+        ...(get('botcheck') ? { botcheck: true } : {}), // only bots fill in the hidden field
         name: get('name'), email: get('email'), project: get('type'), budget: get('budget'),
         deadline: get('deadline') || 'Flexible', message: get('message')
       });
