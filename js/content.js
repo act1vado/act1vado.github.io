@@ -38,13 +38,12 @@ window.SITE = {
 
   // SHOWREEL. Paste a YouTube or Vimeo link, or a file path like "assets/reel/showreel.mp4"
   reel: {
-    video: "assets/reel/exclusive-showcase.mp4",
-    videoHQ: "assets/reel/exclusive-showcase-hq.mp4",     // sharper AV1 copy, used when the browser can play it
-    poster: "assets/reel/exclusive-showcase-poster.jpg",   // cover image shown before it plays
-    title: "Exclusive showcase",
-    length: "2:06",
-    notes: "A two-minute product launch promo: 3D logo and menu animation, motion captions and gameplay, cut to the music.",
-    tools: ["Premiere Pro", "After Effects", "Photoshop"]
+    video: "assets/video/neverlose-reloaded.mp4",
+    poster: "assets/reel/neverlose-reel.jpg",              // cover image shown before it plays
+    title: "Neverlose CS2 Reloaded",
+    length: "1:02",
+    notes: "One-minute launch trailer for a Counter-Strike 2 menu: 3D camera moves through the interface, weapon close-ups and in-game visuals.",
+    tools: ["Premiere Pro", "After Effects"]
   },
 
   about: {
@@ -96,6 +95,35 @@ window.SITE = {
 
 window.VIDEO_PROJECTS = [
   {
+    title: "Neverlose CS2 Reloaded",   // the same video as the showreel at the top
+    type: "Trailer",
+    client: "Neverlose, CS2 menu",
+    year: "",                      // add the year it came out, e.g. "2026"
+    length: "1:02",
+    role: "Edit, motion graphics, 3D",
+    tools: ["Premiere Pro", "After Effects"],
+    video: "assets/video/neverlose-reloaded.mp4",
+    thumbnail: "assets/video/neverlose-reloaded.jpg",
+    vertical: false,
+    description: "One-minute launch trailer for a Counter-Strike 2 menu: 3D camera moves through the interface, weapon and agent close-ups, and in-game visuals, ending on an \"Available now\" title.",
+    result: ""
+  },
+ {
+    title: "420 FiveM Menu",
+    type: "Commercial",
+    client: "420 Service, FiveM menu",
+    year: "2026",
+    length: "2:06",
+    role: "Edit, motion graphics, captions",
+    tools: ["Premiere Pro", "After Effects", "Photoshop"],
+    video: "assets/reel/exclusive-showcase.mp4",
+    videoHQ: "assets/reel/exclusive-showcase-hq.mp4",     // sharper AV1 copy, used when the browser can play it
+    thumbnail: "assets/reel/exclusive-showcase-poster.jpg",
+    vertical: false,
+    description: "A two-minute launch promo for a FiveM menu: 3D logo and menu animation, motion captions and gameplay, cut to the music.",
+    result: ""
+  },
+  {
     title: "Crenshaw District",
     type: "Trailer",
     client: "Soloty, FiveM maps",
@@ -110,21 +138,6 @@ window.VIDEO_PROJECTS = [
     description: "Cinematic trailer for a Los Angeles neighbourhood map for FiveM: speed ramps, black-and-white cuts, a camcorder look and neon titles. Filmed by TMX-Mikey.",
     result: ""
   },
-  {
-    title: "420 FiveM Menu",       // the same video as the showreel at the top
-    type: "Commercial",
-    client: "420 Service, FiveM menu",
-    year: "2026",
-    length: "2:06",
-    role: "Edit, motion graphics, captions",
-    tools: ["Premiere Pro", "After Effects", "Photoshop"],
-    video: "assets/reel/exclusive-showcase.mp4",
-    videoHQ: "assets/reel/exclusive-showcase-hq.mp4",     // sharper AV1 copy, used when the browser can play it
-    thumbnail: "assets/reel/exclusive-showcase-poster.jpg",
-    vertical: false,
-    description: "A two-minute launch promo for a FiveM menu: 3D logo and menu animation, motion captions and gameplay, cut to the music.",
-    result: ""
-  }
 ];
 
 

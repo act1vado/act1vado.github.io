@@ -150,6 +150,7 @@ button { cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .chips li { padding: 6px 14px; border-radius: 980px; background: var(--fill); color: var(--ink); font-size: 14px; }
 .chips.center { justify-content: center; margin-top: 28px; }
+.chips:empty { display: none; }
 .dark .chips li { background: #1d1d1f; }
 
 /* ---------- Video cards ---------- */
