@@ -17,9 +17,13 @@ window.SITE = {
   tagline: "I cut trailers and launch promos, and design the branding, social posts and thumbnails to match.",
   status: "Available for freelance",          // set to "" to hide the green dot line
 
-  // "" = no email on the site: the contact form copies the brief so people can DM it to you.
-  // Add an email here and the form opens the visitor's email app instead.
+  // Leave empty to keep your address hidden. Anything you type here is shown to everyone on the site.
   email: "",
+
+  // Your FormSubmit code (not your email). The contact form uses it to send messages straight to your inbox.
+  // "" = the form copies the brief instead, so people can DM it to you.
+  formKey: "f191f50391bc09adef8a25e1869c6e36",
+
   replyNote: "Send the brief, your deadline and a budget range.",
 
   heroImage: "assets/brand/hero.webp",    // the big artwork on the first screen

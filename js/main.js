@@ -356,11 +356,15 @@
     if (b) toast(await copyText(b.dataset.copy) ? `Copied ${b.dataset.copy}` : `Copy didn't work here. The name is ${b.dataset.copy}`);
   });
 
-  // No email set: hide the email parts, and the form copies the brief for a DM instead
+  // How the form sends: formKey = straight to the inbox, email = the visitor's email app, neither = copies the brief for a DM
   const dmTo = people.find(c => c.url);
   const dmNames = people.map(c => `${c.label} (${c.handle || c.url})`).join(' or ');
-  if (!S.email) {
-    $$('[data-mail-only]').forEach(e => { e.hidden = true; });
+  const askEmail = !!(S.formKey || S.email); // the visitor's address, to reply to
+  $$('[data-mail-only]').forEach(e => { e.hidden = !S.email; });
+  $$('[data-reply-field]').forEach(e => { e.hidden = !askEmail; });
+  if (S.formKey) {
+    $('#hireNote').textContent = 'Goes straight to my inbox, sent through FormSubmit.';
+  } else if (!S.email) {
     $('#hireBtn').textContent = 'Copy the brief';
     $('#hireNote').textContent = `Then paste it to me on ${people.map(c => c.label).join(' or ')}.`;
   }
@@ -374,24 +378,69 @@
   }
   passed.addEventListener('click', e => { if (e.target === passed || e.target.closest('#doneBtn')) hidePassed(); });
 
+  // Sends the form through FormSubmit. True only if they confirm they took it.
+  async function sendBrief(data) {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(S.formKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+        signal: stop.signal
+      });
+      const d = await r.json();
+      return r.ok && String(d.success) === 'true';
+    } catch (x) {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  let sending = false;
   $('#hire').addEventListener('submit', async e => {
     e.preventDefault();
-    const f = new FormData(e.target);
+    if (sending) return;
+    const form = e.target;
+    const f = new FormData(form);
     const get = k => String(f.get(k) || '').trim();
     const err = $('#ferr');
     if (!get('name') || !get('message')) { err.textContent = 'Add your name and a few words about the project.'; return; }
-    if (S.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email'))) { err.textContent = 'That email doesn\'t look right.'; $('#f-email').focus(); return; }
+    if (askEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email'))) { err.textContent = 'That email doesn\'t look right.'; $('#f-email').focus(); return; }
     err.textContent = '';
     const subject = `New project: ${get('type')} (${get('name')})`;
-    const body = [`Hi ${NAME},`, '', `Name: ${get('name')}`, ...(S.email ? [`Email: ${get('email')}`] : []), `Project: ${get('type')}`, `Budget: ${get('budget')}`, `Deadline: ${get('deadline') || 'Flexible'}`, '', get('message')].join('\n');
+    const body = [`Hi ${NAME},`, '', `Name: ${get('name')}`, ...(askEmail ? [`Email: ${get('email')}`] : []), `Project: ${get('type')}`, `Budget: ${get('budget')}`, `Deadline: ${get('deadline') || 'Flexible'}`, '', get('message')].join('\n');
     passedFocus = document.activeElement;
-    if (S.email) {
+    let sent = false;
+    if (S.formKey) {
+      const btn = $('#hireBtn'), label = btn.textContent;
+      sending = true;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      sent = await sendBrief({
+        _subject: subject, _template: 'table', _honey: get('_honey'),
+        name: get('name'), email: get('email'), project: get('type'), budget: get('budget'),
+        deadline: get('deadline') || 'Flexible', message: get('message')
+      });
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+    $('#passedText').hidden = true;
+    $('#passedGo').hidden = true;
+    $('#doneBtn').classList.remove('ghost');
+    if (sent) {
+      $('#doneH').textContent = 'Brief sent';
+      $('#passedNote').textContent = `Thanks, ${get('name')}. I'll reply to ${get('email')}.`;
+      form.reset();
+    } else if (S.email) {
       try { window.location.href = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; } catch (x) { /* shown below */ }
       $('#passedNote').textContent = `Your email app should open with the brief filled in. Hit send there. If nothing opened, write to ${S.email}.`;
     } else {
       const ok = await copyText(body);
-      $('#doneH').textContent = ok ? 'Brief copied' : 'Brief ready';
-      $('#passedNote').textContent = `${ok ? 'Paste' : 'Copy the text below and send'} it to me on ${dmNames}.`;
+      $('#doneH').textContent = S.formKey ? 'It didn\'t send' : ok ? 'Brief copied' : 'Brief ready';
+      $('#passedNote').textContent = `${S.formKey && ok ? 'Your brief is copied, so nothing is lost. ' : ''}${ok ? 'Paste' : 'Copy the text below and send'} it to me on ${dmNames}.`;
       $('#passedText').value = body;
       $('#passedText').hidden = ok;
       if (dmTo) {
@@ -403,7 +452,7 @@
     }
     passed.hidden = false;
     document.body.classList.add('lock');
-    $(S.email || !dmTo ? '#doneBtn' : '#passedGo').focus();
+    $($('#passedGo').hidden ? '#doneBtn' : '#passedGo').focus();
   });
 
   /* ---------- 11. Top bar: hairline on scroll, phone menu, current section ---------- */
