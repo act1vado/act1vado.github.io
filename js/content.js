@@ -26,7 +26,7 @@ window.SITE = {
 
   replyNote: "Send the brief, your deadline and a budget range.",
 
-  heroImage: "assets/brand/hero.webp",    // the big artwork on the first screen
+  heroImage: "assets/brand/hero.webp",    // the "See the design work" picture on the first screen
   logo: "assets/brand/tengu.webp",             // the mask logo
 
   // Your social links. Delete a line to remove it.

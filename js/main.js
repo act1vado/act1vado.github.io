@@ -100,7 +100,6 @@
   const reel = S.reel || {};
   const reelName = reel.title || 'Showreel';
   $('#reelTitle').textContent = reelName;
-  $('#heroReelTitle').textContent = reelName;
   $('#reelNotes').textContent = reel.notes || '';
   $('#reelTools').innerHTML = (reel.tools || []).map(t => `<li>${esc(t)}</li>`).join('');
   $$('[data-reel-length]').forEach(e => { e.textContent = reel.length || ''; });
