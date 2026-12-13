@@ -43,7 +43,7 @@ window.SITE = {
     title: "Neverlose CS2 Reloaded",
     length: "1:02",
     notes: "One-minute launch trailer for a Counter-Strike 2 menu: 3D camera moves through the interface, weapon close-ups and in-game visuals.",
-    tools: ["Premiere Pro", "After Effects"]
+    tools: ["Premiere Pro", "After Effects", "Blender"]
   },
 
   about: {
@@ -60,7 +60,7 @@ window.SITE = {
       ["Graphic design", 90],
       ["Typography", 85]
     ],
-    tools: ["Premiere Pro", "After Effects", "CapCut", "Photoshop", "Illustrator"],
+    tools: ["Premiere Pro", "After Effects", "Blender", "CapCut", "Photoshop", "Illustrator"],
     services: [
       "Trailers and launch promos",
       "Motion graphics and captions",
@@ -101,7 +101,7 @@ window.VIDEO_PROJECTS = [
     year: "",                      // add the year it came out, e.g. "2026"
     length: "1:02",
     role: "Edit, motion graphics, 3D",
-    tools: ["Premiere Pro", "After Effects"],
+    tools: ["Premiere Pro", "After Effects", "Blender"],
     video: "assets/video/neverlose-reloaded.mp4",
     thumbnail: "assets/video/neverlose-reloaded.jpg",
     vertical: false,
